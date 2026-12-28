@@ -23,7 +23,9 @@ All texts are in Polish and English through the talk table.
 | [Scripts](Scripts) | NWScript source, already compiled in the module |
 | [Images](Images) | the window, the turning page and the feat icons, as packed in the hak |
 | [2da](2da) | the two tables, as packed in the hak |
-| [Font](Font) | the font with 24 invented runes, and its licence |
+| [Font](Font) | the font with 24 invented runes and its licence, and `nui_skin.tml`, which defines it for the windows |
+| [Texts](Texts) | every text of the demo and its books, Polish and English |
+| [Tools](Tools) | `letters.py`, which shuffles a text and turns it into runes |
 
 No other hak and no NWNX are needed.
 
@@ -41,7 +43,7 @@ No other hak and no NWNX are needed.
 ## Use it in your module
 
 - `reading.hak` carries `feat.2da` with rows 1537 to 1540 added to the base-game file. If your module has its own `feat.2da`, copy those four rows into it. If you move them to other numbers, change `cfg_reading.nss`, `PREREQFEAT1` and `SUCCESSOR`.
-- The hak also carries `nui_skin.tml` with the fonts `read_14` to `read_46`. If your module has its own `nui_skin.tml`, copy these font entries into it.
+- The hak also carries `nui_skin.tml` with the fonts `read_14` to `read_46`. The game uses only one such file, so if your module has its own, copy these font entries from [Font/nui_skin.tml](Font/nui_skin.tml) into it. A size is part of the entry: a script picks the font by its name, `NuiStyleFont(jElement, JsonString("read_28"))`.
 - Scripts: `cfg_reading.nss` (every setting), `lib_read_learn.nss` (feats, languages, learning), `lib_read_anim.nss` (writing and page turning), `lib_reading.nss` (the windows; include this one).
 - Every setting is in `Scripts/cfg_reading.nss`: feat rows, price, number of books, daily limit, reading time, text size, page turning. `READ_TEXT_ANIM` 1 writes the text out line by line (`READ_WRITE_LINE` seconds per line, a click on the page finishes it), 0 shows it at once. `READ_TEXT_TURN` 1 lets the old text leave with the turning page, 0 leaves the pages blank.
 - `read_lines.2da` holds the length of each line of the demo's books, so the pen skips the empty ends. Your own books work without it: the pen then crosses every line in full.
@@ -56,6 +58,14 @@ No other hak and no NWNX are needed.
 ## Credits
 
 Font: Cormorant Garamond (SIL Open Font License 1.1), renamed and extended with 24 invented signs.
+
+## Write your own book
+
+1. `python Tools/letters.py en "Text of the page"` prints the five versions of a text: no feat, I, II, III, runes. For Polish use `pl`. Python 3 is all it needs.
+2. Put them into five consecutive rows of your talk table, in that order. The title is one such text, then every page follows as the next five rows. Keep a page to about 450 characters.
+3. Give the book item the local ints from the list above.
+
+The runes sit in the font in place of 24 letters that Polish and English do not use (such as `á`, `ç`, `é`), so a text cannot contain those. `letters.py` stops when it finds one.
 
 ## Licence
 

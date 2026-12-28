@@ -1,0 +1,83 @@
+key,pl,en
+FEAT_1,Czytanie I,Reading I
+FEAT_1_D,"Rodzaj atutu: ogólny
+
+Postać rozpoznaje pierwszą literę każdego słowa i liczby. Pozostałe litery wciąż jej się plączą.","Type of Feat: General
+
+The character recognises the first letter of every word, and numbers. The other letters still get mixed up."
+FEAT_2,Czytanie II,Reading II
+FEAT_2_D,"Rodzaj atutu: ogólny
+Wymagania: Czytanie I
+
+Postać zna wszystkie litery, ale gubi się w dłuższych słowach.","Type of Feat: General
+Prerequisite: Reading I
+
+The character knows every letter but gets lost in longer words."
+FEAT_3,Czytanie III,Reading III
+FEAT_3_D,"Rodzaj atutu: ogólny
+Wymagania: Czytanie II
+
+Postać czyta swobodnie.","Type of Feat: General
+Prerequisite: Reading II
+
+The character reads freely."
+CLOSE,Zamknij,Close
+HELP,Pomoc,Help
+PREV,Poprzednie strony,Previous pages
+NEXT,Następne strony,Next pages
+HELP_TITLE,Czytanie,Reading
+HELP_TEXT,"Kto nie umie czytać, temu plączą się w książkach wszystkie litery. Czytania uczysz się w trzech krokach:
+
+Czytanie I: rozpoznajesz początki słów i liczby.
+Czytanie II: gubisz się już tylko w dłuższych słowach.
+Czytanie III: czytasz swobodnie.
+
+Pierwszych liter nauczy cię skryba, za opłatą i po krótkiej próbie. Potem uczą już same książki. Przeczytaj całą i zatrzymaj się chwilę na każdej stronie. Ta sama książka uczy tylko raz, a jednego dnia nauczysz się czegoś najwyżej z kilku.
+
+Książka w obcym języku to same runy, dopóki nie masz atutu tego języka. Każdy z tych atutów możesz wybrać przy awansie.","If you cannot read, all the letters in a book get mixed up. You learn to read in three steps:
+
+Reading I: you recognise how words begin, and numbers.
+Reading II: only longer words still confuse you.
+Reading III: you read freely.
+
+A scribe will teach you the first letters, for a fee and after a short test. Then the books themselves teach you. Read a whole book and stay a moment on every page. The same book teaches you only once, and in one day you can learn from only a few.
+
+A book in a foreign language is nothing but runes until you have the feat of that language. You can choose each of these feats when you gain a level."
+EMPTY,Strony są puste.,The pages are blank.
+COUNTED,Ta książka czegoś cię nauczyła.,This book has taught you something.
+TIRED,Litery już ci się mylą. Dokończ tę książkę jutro.,The letters are starting to blur. Finish this book tomorrow.
+LEARNED_1,Rozpoznajesz już początki słów. Zyskujesz atut Czytanie I.,You now recognise how words begin. You gain the feat Reading I.
+LEARNED_2,Gubisz się już tylko w dłuższych słowach. Zyskujesz atut Czytanie II.,Only longer words still confuse you. You gain the feat Reading II.
+LEARNED_3,Czytasz już swobodnie. Zyskujesz atut Czytanie III.,You now read freely. You gain the feat Reading III.
+KNOWS_ALL,Umiesz już czytać.,You can already read.
+SHELF_FULL,Masz już wszystkie książki z tej półki.,You already have every book from this shelf.
+RESET,"Zapominasz litery, język krasnoludów i przeczytane książki. Atuty wybrane przy awansie zostają.","You forget the letters, the Dwarven language and the books you have read. Feats chosen at level-up stay."
+SCRIBE,Skryba,Scribe
+SHELF,Półka z książkami,Bookshelf
+LEV_XP,Dźwignia: następny poziom postaci,Lever: next character level
+LEV_NEXT,Dźwignia: następny stopień czytania,Lever: next reading feat
+LEV_RESET,Dźwignia: zapomnij czytanie,Lever: forget reading
+D_OFFER,"Nie znasz liter? Nauczę cię pierwszych za <CUSTOM6100> złota, jeśli przejdziesz krótką próbę.","You do not know your letters? I will teach you the first ones for <CUSTOM6100> gold, if you pass a short test."
+D_TRY,Pokaż mi tę próbę.,Show me the test.
+D_LATER,Nie teraz.,Not now.
+D_CARD,"Cyfry i pierwsze litery słów już ci pokazałem. Spójrz na kartę i powiedz, co na niej jest.",I have shown you the digits and how words begin. Look at the card and tell me what it says.
+D_ANS_A,Studnia jest zatruta od 4 dni.,The well has been poisoned for 4 days.
+D_ANS_B,Studnia jest zatruta od 9 dni.,The well has been poisoned for 9 days.
+D_ANS_C,W studni utonęło 6 owiec.,6 sheep have drowned in the well.
+D_WRONG,"Nie. Szukaj tego, co już znasz: cyfr i pierwszych liter. Jeszcze raz.",No. Look for what you already know: the digits and the first letters. Try again.
+D_RIGHT,Dobrze. Reszty nauczą cię książki. Weź kilka z półki.,Good. Books will teach you the rest. Take some from the shelf.
+D_DONE,Ode mnie więcej się nie nauczysz. Czytaj książki z półki.,I have nothing more to teach you. Read the books on the shelf.
+BOOK_1,Książka w czarnej oprawie,Book in a black cover
+BOOK_2,Cienka książka z plamą wosku,Thin book with a wax stain
+BOOK_3,Książka w zielonym płótnie,Book in green cloth
+BOOK_4,Zszywany zeszyt,Stitched notebook
+BOOK_5,Książka z wytartym grzbietem,Book with a worn spine
+BOOK_6,Ciężka księga w okutej skórze,Heavy book in iron-bound leather
+FEAT_LANG_1,Język krasnoludów,Dwarven Language
+FEAT_LANG_1_D,"Rodzaj atutu: ogólny
+
+Postać zna język i runy krasnoludów. Ich księgi czyta tak dobrze, jak pozwalają jej atuty Czytanie. Bez tego atutu widzi w nich same runy.","Type of Feat: General
+
+The character knows the language and the runes of the dwarves and reads their books as well as the Reading feats allow. Without this feat they are nothing but runes."
+LEARNED_LANG,Runy krasnoludów przestają być zagadką. Zyskujesz atut Język krasnoludów.,The runes of the dwarves are no longer a riddle. You gain the feat Dwarven Language.
+LEV_LANG,Dźwignia: naucz się języka krasnoludów,Lever: learn the Dwarven language
