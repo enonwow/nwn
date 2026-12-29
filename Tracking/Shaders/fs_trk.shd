@@ -1,0 +1,68 @@
+// fs_trk: the look of what vs_trk lets through: a clue, its outline, a print, the scent. It fades towards the end of the range.
+#define SHADER_TYPE 2
+#define VERTEX_NORMAL 1
+#include "inc_common"
+#include "inc_uniforms"
+#include "inc_scriptable"
+uniform float trkKind;   // -1 the clue itself, 0 outline, 1 print on the ground, 2 scent
+uniform vec4 trkColor;
+uniform vec4 trkAt;
+uniform vec4 trkOwner;   // number of the player, of his trail, of the stride in it (from 0)
+// Per player: scriptableFloat4 = the number of his newest trail, 5 = how much of the one before is left, 6 = the first stride he has not passed.
+// So a whole trail grows pale by one value for one player; a message for each stride came too slowly from a server.
+varying highp vec3 vTrkWorld;
+varying highp vec2 vTrkScent;
+varying highp float vTrkLight;
+
+float Hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float Noise(vec2 p)
+{
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(Hash(i), Hash(i + vec2(1.0, 0.0)), f.x), mix(Hash(i + vec2(0.0, 1.0)), Hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+void main()
+{
+    float fade = scriptableFloat1 * (1.0 - smoothstep(0.6, 1.0, distance(vTrkWorld.xy, playerPosition.xy) / max(scriptableFloat2, 1.0)));
+    if (fade < 0.01) discard;
+    if (trkKind < -0.5)
+    {
+        vec4 c = texture2D(texUnit0, vVertexTexCoords);
+        if (c.a < 0.5) discard;
+        gl_FragColor = vec4(c.rgb * vTrkLight, 1.0);
+        return;
+    }
+    float t = mod(float(worldtimerTimeOfDay), 600000.0) * 0.001;
+    float a = 1.0;
+    bool bOld = scriptableFloat4 - trkOwner.y > 0.5;
+    if (trkKind < 0.5)
+    {
+        if (gl_FrontFacing) discard;   // only the far side of the swollen copy: a rim round the object
+        a = 0.8 + 0.2 * sin(t * 3.0 + vTrkWorld.z * 6.0);
+    }
+    else if (trkKind < 1.5) a = texture2D(texUnit0, vVertexTexCoords).a * 0.95 * (bOld ? (scriptableFloat4 - trkOwner.y < 1.5 ? scriptableFloat5 : 0.0) : clamp(trkOwner.z - scriptableFloat6 + 1.0, 0.0, 1.0));
+    else
+    {
+        if (bOld) discard;   // the scent is on the newest trail only
+        // four thin wisps in a faint haze; they wind round each other and drift towards the end of the trail
+        float s = vTrkScent.x, u = vTrkScent.y, q = s - t * 0.8;
+        // where two strides overlap each pixel belongs to one of them, so the joint is not brighter; strides are 1.0 to 1.4 m long, hence 14 and 10, and rather both than none
+        float fPart = s / 1.4 - trkAt.x, h = Hash(floor(gl_FragCoord.xy));
+        if (h > fPart * 14.0 || h < (fPart - 1.0) * 10.0 - 0.06) discard;
+        float w = Noise(vec2(q * 1.4, u * 1.5 + t * 0.2)) + 0.5 * Noise(vec2(q * 3.1, u * 3.0 + 20.0)) - 0.75;
+        a = 0.22 * exp(-u * u * 4.0) * Noise(vec2(q * 1.1, u * 1.2 + 40.0));
+        for (float i = 0.0; i < 3.5; i += 1.0)
+        {
+            float c = 0.40 * sin(s * (0.9 + 0.17 * i) + i * 1.7 + t * (0.3 + 0.12 * i)) + 0.4 * (Noise(vec2(q * 0.7, i * 17.0)) - 0.5);
+            float d = (u + w * 0.35 - c) / (0.05 + 0.13 * Noise(vec2(q * 0.8, i * 9.0 + 60.0)));
+            float n = Noise(vec2(q * 1.5, i * 5.0 + 90.0));
+            a += exp(-d * d) * 0.75 * n * n;
+        }
+        a = min(a, 0.8) * (1.0 - smoothstep(0.65, 1.0, abs(u)));
+        a *= smoothstep(0.0, 2.0, s - 1.4 * (scriptableFloat6 + 1.0)) * smoothstep(0.0, 2.0, trkAt.y * 1.4 + 1.4 - s);   // thin at both ends
+        if (a < 0.03) discard;   // what is drawn also hides what is behind it, so the faint rim is left out
+    }
+    if (a * fade < 0.01) discard;
+    gl_FragColor = vec4(trkColor.rgb, a * fade);
+}

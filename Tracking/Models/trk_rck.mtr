@@ -1,0 +1,6 @@
+customshaderVS vs_trk
+customshaderFS fs_trk
+texture0 plc_rck
+parameter float trkKind -1.0
+parameter float trkPush 0
+parameter float trkOwner -1.0 0.0 0.0 0.0

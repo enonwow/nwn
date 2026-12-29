@@ -1,0 +1,94 @@
+key,pl,en
+FEAT_HUNT,Tropienie zwierzyny,Track Creature
+FEAT_HUNT_D,"Rodzaj atutu: ogólny
+
+Postać wybiera z listy stworzenie z okolicy i widzi prowadzący do niego trop.
+
+Użycie: aktywowany. Ponowne użycie kończy tropienie.","Type of Feat: General
+
+The character picks a creature of the area from a list and sees the trail that leads to it.
+
+Use: Activated. A second use ends the tracking."
+FEAT_SENSE,Zmysł tropiciela,Tracker's Sense
+FEAT_SENSE_D,"Rodzaj atutu: ogólny
+
+Postać widzi ślady i poszlaki swojego zadania, których inni nie dostrzegają, i może je badać.
+
+Użycie: aktywowany. Ponowne użycie wyłącza zmysł.","Type of Feat: General
+
+The character sees the trails and clues of the current task that others miss, and can examine them.
+
+Use: Activated. A second use ends the sense."
+LIST_TITLE,Kogo tropić?,Track whom?
+GO,Tropić,Track
+TIP_HELP,Pomoc,Help
+TIP_CLOSE,Zamknij,Close
+HELP_TITLE,Tropienie,Tracking
+HELP_TEXT,"Lista pokazuje wszystkie stworzenia w tym obszarze, od najbliższego. Przyciski nad nią zostawiają tylko jeden rodzaj. Kilka takich samych stworzeń ma jeden wiersz z liczbą: kliknij go, a rozwiną się pod nim wszystkie. Wybierz cel, a strzałka wskaże kierunek (góra to północ). Potem kliknij „Tropić”: na ziemi pojawi się trop, który do niego prowadzi. Gdy stworzenie odejdzie, trop zmieni się razem z nim.
+
+Tropienie kończy się, gdy dojdziesz do celu, zaczniesz walkę albo użyjesz atutu drugi raz.
+
+Zmysł tropiciela działa z zadaniami: pokazuje poszlaki, których nie widać gołym okiem. Czerwona czeka na zbadanie, złota jest już zbadana. Kliknij poszlakę, a zobaczysz dalszą drogę.","The list shows every creature of this area, the nearest first. The buttons above it keep one kind only. Several creatures of the same kind share one row with their number: click it and all of them unfold below. Pick your quarry and the arrow shows the direction (up is north). Then click ""Track"": a trail that leads to it appears on the ground. When the creature moves on, the trail follows.
+
+The tracking ends when you reach the creature, start a fight or use the feat again.
+
+Tracker's Sense works with tasks: it shows clues that the eye alone would miss. A red one waits to be examined, a golden one has been. Click a clue to see where the trail goes next."
+NO_CREATURE,W okolicy nie ma kogo tropić,There is nothing to track here
+NO_WAY,Trop się urywa,The trail breaks off
+LOST,Trop zaginął,The trail is lost
+REACHED,Cel jest tuż obok,Your quarry is right here
+OFF,Zmysły wracają do normy,Your senses return to normal
+NOTHING,Nie ma tu żadnych poszlak,There are no clues here
+WELCOME,Masz dwa atuty: Tropienie zwierzyny i Zmysł tropiciela. Znajdziesz je w menu postaci (prawy przycisk myszy) i możesz przeciągnąć na pasek. Zadania daje łowczy przy studni.,You have two feats: Track Creature and Tracker's Sense. Find them in your radial menu (right mouse button) or drag them to the quickbar. The huntsman by the well has tasks for you.
+GIVER,Łowczy,Huntsman
+CLUE,Poszlaka,Clue
+AREA,Wieś pod lasem,Village by the Woods
+D_ACCEPT,Podejmę trop.,I will follow the trail.
+D_LATER,Nie teraz.,Not now.
+D_BYE,Do zobaczenia.,Farewell.
+D_NONE,"Na dziś to wszystko. Wróć, gdy odpoczniesz, a znajdę ci coś nowego.","That is all for today. Rest and come back, and I will have something new."
+QUEST,"Kupiec miał tu być wczoraj. Wóz wyjechał z miasta i przepadł. Ziemia pamięta więcej niż ludzie, więc użyj swojego zmysłu i idź za śladem.","The merchant was due yesterday. The wagon left the city and vanished. The ground remembers more than people do, so use your sense and follow the trail."
+QUEST_0_1,"Wciąż nie ma wieści o kupcu. Ślad zaczyna się tutaj, przy studni.","Still no word of the merchant. The trail starts here, by the well."
+QUEST_0_2,Kupiec żyje? Dobra robota. Oto twoja zapłata.,The merchant is alive? Good work. Here is your pay.
+QUEST_0_3,Złamane koło,Broken wheel
+QUEST_0_4,Koło pękło w biegu. Ktoś poganiał konie.,The wheel broke at speed. Someone was driving the horses hard.
+QUEST_0_5,Zgubiona sakiewka,Dropped purse
+QUEST_0_6,Pełna monet. To nie był napad dla pieniędzy.,Full of coins. Money was not what they were after.
+QUEST_0_7,Rozbity wóz,Wrecked wagon
+QUEST_0_8,Ślady bosych stóp. Ktoś się tu ukrywa.,Prints of bare feet. Someone is hiding here.
+QUEST_0_9,"Nie rób mi krzywdy! Uciekałem przed wilkami… Powiedz łowczemu, że żyję.",Do not hurt me! I ran from wolves... Tell the huntsman I am alive.
+QUEST_1_0,"Ktoś w nocy okradł młynarza. Drzwi całe, okna całe, a skrzyni nie ma. Znajdź, dokąd poszedł złodziej.","Someone robbed the miller last night. Doors whole, windows whole, and the strongbox gone. Find out where the thief went."
+QUEST_1_1,"Złodziej dalej się śmieje. Jego ślad zaczyna się tu, przy studni.","The thief is still laughing. The trail starts here, by the well."
+QUEST_1_2,"Skrzynia młynarza! Weź to, zasługujesz na nagrodę.","The miller's strongbox! Take this, you have earned it."
+QUEST_1_3,Porzucony mieszek,Discarded pouch
+QUEST_1_4,Pusty i rozcięty nożem. Złodziej się spieszył.,Empty and slit with a knife. The thief was in a hurry.
+QUEST_1_5,Worki z mąką,Sacks of flour
+QUEST_1_6,"Mąka młynarza. Były za ciężkie, żeby nieść je dalej.",The miller's flour. Too heavy to carry any farther.
+QUEST_1_7,Skrzynia młynarza,The miller's strongbox
+QUEST_1_8,Zamek otwarty wytrychem. Świeże rysy wokół dziurki.,The lock was picked. Fresh scratches round the keyhole.
+QUEST_1_9,Skrzynia odnaleziona. Pora wrócić do łowczego.,The strongbox is found. Time to go back to the huntsman.
+QUEST_2_0,"Coś rozszarpało dwie owce, a wczoraj nie wrócił mój człowiek. Znajdź bestię. I uważaj, jest ranna.","Something tore two sheep apart, and yesterday my man did not come back. Find the beast. And take care, it is wounded."
+QUEST_2_1,"Bestia wciąż krąży. Jej trop zaczyna się tu, przy studni.","The beast still prowls. Its trail starts here, by the well."
+QUEST_2_2,Więc to był wilk. Mój człowiek może spocząć w spokoju. Weź to.,So it was a wolf. My man can rest in peace. Take this.
+QUEST_2_3,Rozdarte worki,Torn sacks
+QUEST_2_4,"Ślady pazurów, szerokie na dłoń. To nie był pies.",Claw marks as wide as a hand. This was no dog.
+QUEST_2_5,Ogryzione kości,Gnawed bones
+QUEST_2_6,Owca. Zjedzona nie dalej niż dziś rano.,A sheep. Eaten no later than this morning.
+QUEST_2_7,Ciało myśliwego,The hunter's body
+QUEST_2_8,Złamał na niej włócznię. Krew jest jeszcze ciepła.,The spear broke in the beast. The blood is still warm.
+QUEST_2_9,Za tobą coś warczy!,Something growls behind you!
+KIND_ALL,Wszystko,All
+KIND_1,Zwierzęta,Animals
+KIND_2,Ludzie,People
+KIND_3,Potwory,Monsters
+EAST,wschód,east
+DIR_1,północny wschód,north-east
+DIR_2,północ,north
+DIR_3,północny zachód,north-west
+DIR_4,zachód,west
+DIR_5,południowy zachód,south-west
+DIR_6,południe,south
+DIR_7,południowy wschód,south-east
+NO_KIND,Nie ma tu takich stworzeń,None of these are here
+PAWS,Trop: łapy,Tracks: paws
+BOOTS,Trop: buty,Tracks: boots

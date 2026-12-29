@@ -1,0 +1,15 @@
+// vsgrass: the grass of the game, plus one thing: while the player's sense is on it sinks into the ground, so prints and clues show.
+// scriptableFloat1 is set per player, so everyone else keeps their grass.
+#define SHADER_TYPE 1
+#define FOG 1
+#define KEYHOLING 1
+#define LIGHTING 1
+#define FORCE_VERTEX_LIGHTING 1
+#define LIGHT_FORCE_INDIRECTIONAL 1
+#include "inc_standard"
+#include "inc_scriptable"
+void main()
+{
+    ApplyStandardShader();
+    gl_Position -= m_proj * (m_view * vec4(0.0, 0.0, 1.1 * scriptableFloat1, 0.0));
+}

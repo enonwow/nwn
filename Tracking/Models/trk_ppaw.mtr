@@ -1,0 +1,9 @@
+customshaderVS vs_trk
+customshaderFS fs_trk
+texture0 trk_ppaw
+parameter float trkKind 1.0
+parameter float trkPush 0
+parameter float trkOwner -1.0 0.0 0.0 0.0
+parameter float trkColor 1.00 0.10 0.06 1.0
+transparency 1
+twosided 1

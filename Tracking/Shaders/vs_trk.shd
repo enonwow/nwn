@@ -1,0 +1,41 @@
+// vs_trk: what only the tracker sees. scriptableFloat1 = how far the sense is on (0..1), scriptableFloat2 = its range in metres,
+// scriptableFloat3 = the number of this player; all set per player (SetShaderUniformFloat). A thing is drawn only while the sense is on and
+// its trkOwner is that number, so other players, two trackers included, do not see it. The hiding is done here: the game takes every
+// discard out of the fragment shader of an opaque texture (NO_DISCARD).
+// Outlines: trkPush > 0 moves the surface out along its normal by that share of the distance to the camera,
+// so an outline has the same width on the screen near and far.
+// The scent (trkKind 2) is one ribbon along the trail that turns its flat side to the camera; every stride draws its own 1.4 m of it.
+#define SHADER_TYPE 1
+#define VERTEX_NORMAL 1
+#include "inc_transform"
+#include "inc_uniforms"
+#include "inc_scriptable"
+uniform vec4 trkOwner;         // number of the player, of his trail, of the stride in it (from 0)
+uniform float trkPush;
+uniform float trkKind;
+uniform vec4 trkAt;            // number of this stride, number of the last one, half the turn from the stride before and to the next one (radians)
+uniform vec4 trkTo;            // where the next stride stands, seen from this one (metres)
+varying highp vec2 vTrkScent;   // metres along the trail, -1 .. 1 across the ribbon
+varying highp vec3 vTrkWorld;
+varying highp float vTrkLight;   // of a clue: light from above and the side
+void main()
+{
+    TransformMainCoordinates();
+    vec3 vAt = vPosView;
+    float fPart = vPos.y / 1.4 * 1.1;   // a tenth into the next stride: the game rounds where things stand, and a joint without overlap shows as a line
+    vTrkScent = vec2((trkAt.x + fPart) * 1.4, sign(vPos.x));
+    if (trkKind > 1.5)
+    {
+        float t = mod(float(worldtimerTimeOfDay), 600000.0) * 0.001;
+        vAt = (m_mv * vec4(trkTo.xyz * fPart + vec3(0.0, 0.0, 0.75 + 0.14 * sin(vTrkScent.x * 1.1 - t * 0.9)), 1.0)).xyz;
+        float r = mix(-trkAt.z, trkAt.w, fPart);   // where two strides meet both look the same way, so the ribbon does not tear on a bend
+        vec3 vSide = cross((m_mv * vec4(-sin(r), cos(r), 0.0, 0.0)).xyz, vAt);
+        vAt += vSide / max(length(vSide), 0.001) * 0.55 * vTrkScent.y;
+    }
+    if (trkPush > 0.0) vAt += normalize(vVertexNormal) * trkPush * length(vPosView);
+    gl_Position = m_proj * vec4(vAt, 1.0);
+    vec3 vThing = (m_view_inv * (m_mv * vec4(0.0, 0.0, 0.0, 1.0))).xyz;
+    if (scriptableFloat1 < 0.01 || abs(trkOwner.x - scriptableFloat3) > 0.5 || (trkKind < -0.5 && distance(vThing.xy, playerPosition.xy) > scriptableFloat2)) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);   // outside the picture
+    vTrkWorld = (m_view_inv * vec4(vAt, 1.0)).xyz;
+    vTrkLight = 0.35 + 0.65 * max(dot((m_view_inv * vec4(normalize(vVertexNormal), 0.0)).xyz, vec3(0.3, -0.5, 0.81)), 0.0);
+}
