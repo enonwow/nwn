@@ -1,0 +1,20 @@
+key,pl,en
+GUN,Strzelba Hextech,Hextech Shotgun
+GUN_D,Ciężka strzelba miejskich inżynierów o czterech lufach. Kryształ w mosiężnej komorze ładuje nabój w chwili strzału. Każdy strzał zużywa jeden nabój Hextech.,A heavy four-barrelled shotgun built by city engineers. A crystal in a brass chamber charges the shell at the moment of firing. Each shot uses up one Hextech shell.
+GUN_STATS,"Obrażenia: 2k6, krytyk 20/x3. Rodzaj obrażeń zależy od naboju: elektryczność, ogień albo zimno. Amunicja: naboje Hextech.","Damage: 2d6, critical 20/x3. The type of damage depends on the shell: electrical, fire or cold. Ammunition: Hextech shells."
+CELL,Nabój Hextech,Hextech Shell
+CELL_D,Gruby nabój w mosiężnych okuciach z ładunkiem hextechowym w środku. Zadaje obrażenia od elektryczności. Pasuje tylko do strzelby Hextech.,A thick shell with brass fittings and a hextech charge inside. Deals electrical damage. Fits only the Hextech Shotgun.
+CELL_STATS,Amunicja do strzelby Hextech.,Ammunition for the Hextech Shotgun.
+NEEDS,wymaga nabojów Hextech.,needs Hextech shells.
+LOAD,ładunek Hextech,Hextech charge
+ZERO,+0,+0
+FIRE,Nabój ogniowy Hextech,Hextech Fire Shell
+FIRE_D,Nabój z czerwonymi okuciami i żarem w okienku. Zadaje obrażenia od ognia i podpala cel: jeszcze 1k{TESLA_BURN_DIE} od ognia po sekundzie. Pasuje tylko do strzelby Hextech.,A shell with red fittings and embers glowing in its window. Deals fire damage and sets the target alight: another 1d{TESLA_BURN_DIE} fire damage after one second. Fits only the Hextech Shotgun.
+FIRE_LOAD,ładunek ogniowy,fire charge
+FROST,Nabój mrożący Hextech,Hextech Frost Shell
+FROST_D,"Nabój z oszronionymi, białymi okuciami. Zadaje obrażenia od zimna i spowalnia cel o {TESLA_CHILL_PERCENT}% na {TESLA_CHILL_SECONDS} sekundy. Pasuje tylko do strzelby Hextech.",A shell with frosted white fittings. Deals cold damage and slows the target by {TESLA_CHILL_PERCENT}% for {TESLA_CHILL_SECONDS} seconds. Fits only the Hextech Shotgun.
+FROST_LOAD,ładunek mrożący,frost charge
+AREA,Strzelnica,Shooting Range
+DUMMY,Kukła,Training Dummy
+CRATE,Skrzynia z nabojami,Crate of Shells
+NEEDS_NWNX,Strzelba Hextech działa tylko na serwerze z NWNX. Uruchom demo według README.,The Hextech Shotgun works only on a server with NWNX. Start the demo as the README says.
