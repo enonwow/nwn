@@ -24,5 +24,5 @@ Edytuj `AlcCreateGlobalTables()` w `sql_alc.nss` (seed to `INSERT OR REPLACE`, w
 ## Test
 1. Postaw kocioł z `test_alc` i skrzynię z `test_alc_kit`, wejdź jako gracz.
 2. Weź zestaw, otwórz kocioł, wskaż 2 × Krwawy mech, żar „Słaby” → Warz = Krwawa Esencja (znana od startu).
-3. Krwawy mech + Pokrzyk-bez-pokrzyku: np. 2 × Srebrnolist, słaby żar → Antidotum Wdowy.
+3. 2 × Srebrnolist, słaby żar → Antidotum Wdowy.
 4. Siarka + Jad czarnej wdowy, żar „Piekielny” → odkrycie Płynnego Ognia Łowcy (test Wiedzy DC 20).
